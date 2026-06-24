@@ -6,227 +6,177 @@
   <title>Shreya | Data & Cloud Engineer</title>
   <style>
     :root {
-      --navy:   #1F3864;
-      --accent: #2E75B6;
-      --light-accent: #5B9BD5;
-      --dark:   #0d1b2a;
-      --card:   #162032;
-      --card2:  #1a2840;
-      --text:   #e2e8f0;
-      --muted:  #94a3b8;
-      --border: #2d4a6e;
-      --tag-bg: #1e3a5f;
+      --navy:    #1F3864;
+      --accent:  #2E75B6;
+      --accent2: #1a5fa8;
+      --light:   #EBF3FB;
+      --bg:      #f5f7fa;
+      --white:   #ffffff;
+      --text:    #1e293b;
+      --muted:   #64748b;
+      --border:  #dbe4ef;
+      --tag-bg:  #dbeafe;
+      --tag-txt: #1e40af;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: var(--dark);
-      color: var(--text);
-      line-height: 1.6;
-    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 
     /* ── NAV ── */
     nav {
       position: fixed; top: 0; width: 100%; z-index: 100;
-      background: rgba(13,27,42,0.95);
-      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 0 2rem;
-      display: flex; align-items: center; justify-content: space-between;
-      height: 60px;
+      padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 62px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
     }
-    .nav-logo { font-size: 1.3rem; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-logo { font-size: 1.25rem; font-weight: 800; color: var(--navy); letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
     .nav-links a:hover { color: var(--accent); }
+    .nav-btn { background: var(--accent); color: #fff !important; padding: 8px 20px; border-radius: 6px; font-weight: 600 !important; transition: background 0.2s !important; }
+    .nav-btn:hover { background: var(--accent2) !important; color: #fff !important; }
 
     /* ── HERO ── */
     #hero {
-      min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
-      text-align: center;
-      padding: 80px 2rem 2rem;
-      background: radial-gradient(ellipse at 50% 60%, rgba(46,117,182,0.15) 0%, transparent 65%),
-                  linear-gradient(180deg, var(--dark) 0%, #0f1e30 100%);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 90px 2rem 3rem;
+      background: linear-gradient(160deg, #ffffff 0%, #e8f1fb 50%, #dbeafe 100%);
       position: relative; overflow: hidden;
     }
-    .hero-glow {
-      position: absolute; width: 600px; height: 600px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(46,117,182,0.12) 0%, transparent 70%);
+    #hero::before {
+      content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(46,117,182,0.08) 0%, transparent 70%);
       top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;
     }
-    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .hero-content { position: relative; z-index: 1; max-width: 740px; }
     .hero-badge {
-      display: inline-block;
-      background: var(--tag-bg); border: 1px solid var(--accent);
-      color: var(--accent); font-size: 0.8rem; letter-spacing: 2px;
-      padding: 6px 18px; border-radius: 20px; margin-bottom: 1.5rem;
-      text-transform: uppercase;
+      display: inline-block; background: var(--light); border: 1px solid var(--accent);
+      color: var(--accent); font-size: 0.78rem; letter-spacing: 2px; font-weight: 700;
+      padding: 6px 18px; border-radius: 20px; margin-bottom: 1.5rem; text-transform: uppercase;
     }
     .hero-name {
-      font-size: clamp(3rem, 8vw, 5.5rem);
-      font-weight: 800; letter-spacing: -1px;
-      background: linear-gradient(135deg, #ffffff 0%, var(--light-accent) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      line-height: 1.1; margin-bottom: 1rem;
+      font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 900; letter-spacing: -2px;
+      color: var(--navy); line-height: 1.05; margin-bottom: 1rem;
     }
-    .hero-title {
-      font-size: 1.2rem; color: var(--muted); margin-bottom: 2rem;
-      font-weight: 400;
-    }
-    .hero-title span { color: var(--accent); font-weight: 600; }
-    .hero-contact {
-      display: flex; flex-wrap: wrap; gap: 1rem;
-      justify-content: center; margin-bottom: 2.5rem;
-    }
+    .hero-name span { color: var(--accent); }
+    .hero-title { font-size: 1.15rem; color: var(--muted); margin-bottom: 2rem; font-weight: 400; }
+    .hero-title strong { color: var(--accent); font-weight: 600; }
+    .hero-contact { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 2.5rem; }
     .hero-contact a {
-      color: var(--muted); text-decoration: none; font-size: 0.9rem;
-      display: flex; align-items: center; gap: 6px;
-      transition: color 0.2s;
+      color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500;
+      display: flex; align-items: center; gap: 5px; transition: color 0.2s;
+      background: var(--white); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px;
     }
-    .hero-contact a:hover { color: var(--accent); }
+    .hero-contact a:hover { color: var(--accent); border-color: var(--accent); }
     .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      padding: 12px 28px; border-radius: 8px; font-size: 0.95rem;
-      font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-    .btn-primary { background: var(--accent); color: #fff; border: none; }
-    .btn-primary:hover { background: var(--light-accent); transform: translateY(-2px); }
-    .btn-outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
-    .btn-outline:hover { background: rgba(46,117,182,0.1); transform: translateY(-2px); }
+    .btn { padding: 13px 30px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(46,117,182,0.3); }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(46,117,182,0.4); }
+    .btn-outline { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+    .btn-outline:hover { background: var(--light); transform: translateY(-2px); }
 
-    /* ── SECTION WRAPPER ── */
+    /* ── SECTIONS ── */
     section { padding: 80px 2rem; }
-    .container { max-width: 980px; margin: 0 auto; }
-    .section-title {
-      font-size: 2rem; font-weight: 700; color: #fff;
-      margin-bottom: 0.4rem;
-    }
-    .section-line {
-      width: 50px; height: 3px;
-      background: var(--accent); border-radius: 2px; margin-bottom: 3rem;
-    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .section-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent); font-weight: 700; margin-bottom: 0.5rem; }
+    .section-title { font-size: 2.1rem; font-weight: 800; color: var(--navy); margin-bottom: 0.5rem; }
+    .section-line { width: 48px; height: 4px; background: var(--accent); border-radius: 2px; margin-bottom: 2.8rem; }
 
     /* ── ABOUT ── */
-    #about { background: var(--card); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-    .about-text { color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3.5rem; align-items: start; }
+    .about-text { color: var(--muted); font-size: 1rem; line-height: 1.85; }
     .about-text p + p { margin-top: 1rem; }
     .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .stat-card {
-      background: var(--card2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.4rem;
-      text-align: center;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.4rem; text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .stat-number { font-size: 2.2rem; font-weight: 800; color: var(--accent); }
-    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+    .stat-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(46,117,182,0.1); }
+    .stat-number { font-size: 2.2rem; font-weight: 900; color: var(--accent); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
 
     /* ── SKILLS ── */
-    #skills { background: var(--dark); }
+    #skills { background: var(--bg); }
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
     .skill-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.4rem;
-      transition: border-color 0.2s, transform 0.2s;
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.4rem; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
     }
-    .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .skill-card-title {
-      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px;
-      color: var(--accent); font-weight: 700; margin-bottom: 0.8rem;
-    }
+    .skill-card:hover { border-color: var(--accent); box-shadow: 0 6px 20px rgba(46,117,182,0.1); transform: translateY(-3px); }
+    .skill-card-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; margin-bottom: 0.8rem; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag {
-      background: var(--tag-bg); color: var(--light-accent);
-      font-size: 0.78rem; padding: 4px 10px; border-radius: 4px;
-      border: 1px solid rgba(46,117,182,0.3);
-    }
+    .tag { background: var(--tag-bg); color: var(--tag-txt); font-size: 0.78rem; padding: 4px 10px; border-radius: 4px; font-weight: 500; }
 
     /* ── EXPERIENCE ── */
-    #experience { background: var(--card); }
+    #experience { background: var(--white); }
     .timeline { position: relative; padding-left: 2rem; }
     .timeline::before {
-      content: ''; position: absolute; left: 0; top: 8px;
-      width: 2px; height: calc(100% - 16px);
-      background: linear-gradient(to bottom, var(--accent), transparent);
+      content: ''; position: absolute; left: 0; top: 8px; width: 2px;
+      height: calc(100% - 16px); background: linear-gradient(to bottom, var(--accent), var(--border));
     }
     .job { position: relative; margin-bottom: 3rem; }
     .job::before {
       content: ''; position: absolute; left: -2.4rem; top: 8px;
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--accent); border: 2px solid var(--dark);
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--accent); border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--accent);
     }
-    .job-header { margin-bottom: 0.8rem; }
-    .job-title { font-size: 1.15rem; font-weight: 700; color: #fff; }
-    .job-company { color: var(--accent); font-weight: 600; }
-    .job-meta { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
-    .job-bullets { list-style: none; margin-top: 0.8rem; }
-    .job-bullets li {
-      color: var(--muted); font-size: 0.92rem; line-height: 1.7;
-      padding-left: 1rem; position: relative; margin-bottom: 0.4rem;
-    }
-    .job-bullets li::before {
-      content: '▸'; position: absolute; left: 0; color: var(--accent);
-    }
-    .job-highlight {
-      display: inline-block; background: rgba(46,117,182,0.15);
-      border: 1px solid rgba(46,117,182,0.3);
-      color: var(--light-accent); font-size: 0.8rem;
-      padding: 2px 8px; border-radius: 4px; margin-right: 6px; margin-top: 6px;
-    }
+    .job-title { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+    .job-company { color: var(--accent); font-weight: 600; font-size: 1rem; }
+    .job-meta { font-size: 0.85rem; color: var(--muted); margin-top: 2px; margin-bottom: 8px; }
+    .job-highlights { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .job-highlight { background: var(--tag-bg); color: var(--tag-txt); font-size: 0.78rem; padding: 3px 10px; border-radius: 4px; font-weight: 500; }
+    .job-bullets { list-style: none; }
+    .job-bullets li { color: var(--muted); font-size: 0.91rem; line-height: 1.7; padding-left: 1rem; position: relative; margin-bottom: 0.4rem; }
+    .job-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
 
     /* ── PROJECTS ── */
-    #projects { background: var(--dark); }
+    #projects { background: var(--bg); }
     .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
     .project-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.6rem;
-      display: flex; flex-direction: column; gap: 0.8rem;
-      transition: border-color 0.2s, transform 0.2s;
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.6rem; display: flex; flex-direction: column; gap: 0.8rem;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
     }
-    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .project-card:hover { border-color: var(--accent); box-shadow: 0 8px 24px rgba(46,117,182,0.12); transform: translateY(-4px); }
     .project-icon { font-size: 2rem; }
-    .project-name { font-size: 1.05rem; font-weight: 700; color: #fff; }
-    .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; flex: 1; }
+    .project-name { font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.75; flex: 1; }
     .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 
     /* ── CERTIFICATIONS ── */
-    #certifications { background: var(--dark); }
+    #certifications { background: var(--white); }
     .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
     .cert-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.2rem 1.4rem;
-      display: flex; gap: 1rem; align-items: flex-start;
-      transition: border-color 0.2s, transform 0.2s;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.2rem 1.4rem; display: flex; gap: 1rem; align-items: flex-start;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
     }
-    .cert-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .cert-icon {
-      width: 38px; height: 38px; border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; flex-shrink: 0;
-    }
+    .cert-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(46,117,182,0.1); transform: translateY(-2px); }
+    .cert-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
     .cert-name { font-size: 0.9rem; font-weight: 600; color: var(--text); line-height: 1.4; }
-    .cert-issuer { font-size: 0.78rem; color: var(--accent); margin-top: 3px; }
+    .cert-issuer { font-size: 0.78rem; color: var(--accent); margin-top: 3px; font-weight: 500; }
 
     /* ── EDUCATION ── */
-    #education { background: var(--card); }
+    #education { background: var(--bg); }
     .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
     .edu-card {
-      background: var(--card2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.6rem;
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.8rem; border-left: 4px solid var(--accent);
+      transition: box-shadow 0.2s, transform 0.2s;
     }
-    .edu-degree { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; }
+    .edu-card:hover { box-shadow: 0 6px 20px rgba(46,117,182,0.1); transform: translateY(-2px); }
+    .edu-degree { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
     .edu-school { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
     .edu-meta { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
 
     /* ── FOOTER ── */
-    footer {
-      background: var(--dark); border-top: 1px solid var(--border);
-      text-align: center; padding: 2rem;
-      color: var(--muted); font-size: 0.85rem;
-    }
-    footer a { color: var(--accent); text-decoration: none; }
+    footer { background: var(--navy); text-align: center; padding: 2.5rem 2rem; color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+    footer a { color: #93c5fd; text-decoration: none; }
+    footer a:hover { color: #fff; }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 680px) {
@@ -235,11 +185,8 @@
       nav .nav-links { display: none; }
     }
 
-    /* ── SCROLL REVEAL (CSS only) ── */
-    .fade-up {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
+    /* ── SCROLL REVEAL ── */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .fade-up.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
@@ -255,24 +202,23 @@
     <li><a href="#projects">Projects</a></li>
     <li><a href="#certifications">Certifications</a></li>
     <li><a href="#education">Education</a></li>
-    <li><a href="mailto:shreyarm97@gmail.com" class="btn btn-primary" style="padding:6px 16px;font-size:0.85rem;">Hire Me</a></li>
+    <li><a href="mailto:shreyarm97@gmail.com" class="nav-btn">Hire Me</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-glow"></div>
   <div class="hero-content">
     <div class="hero-badge">Open to Opportunities</div>
-    <h1 class="hero-name">Shreya</h1>
+    <h1 class="hero-name">Hi, I'm <span>Shreya</span></h1>
     <p class="hero-title">
-      <span>Data Engineer</span> &nbsp;·&nbsp; Cloud Architect &nbsp;·&nbsp; Systems Engineer
+      <strong>Data Engineer</strong> &nbsp;·&nbsp; Cloud Architect &nbsp;·&nbsp; Systems Engineer
     </p>
     <div class="hero-contact">
       <a href="mailto:shreyarm97@gmail.com">📧 shreyarm97@gmail.com</a>
       <a href="tel:5715308093">📞 571-530-8093</a>
       <a href="#">📍 Raleigh, NC</a>
-      <a href="https://linkedin.com/in/shreya" target="_blank">🔗 LinkedIn</a>
+      <a href="https://www.linkedin.com/in/shreya-7447b4150" target="_blank">🔗 LinkedIn</a>
     </div>
     <div class="hero-btns">
       <a href="mailto:shreyarm97@gmail.com" class="btn btn-primary">Get in Touch</a>
@@ -284,31 +230,20 @@
 <!-- ABOUT -->
 <section id="about">
   <div class="container">
+    <div class="section-label fade-up">Who I Am</div>
     <h2 class="section-title fade-up">About Me</h2>
     <div class="section-line"></div>
     <div class="about-grid">
       <div class="about-text fade-up">
-        <p>Results-driven technology professional with <strong style="color:#fff">4+ years of experience</strong> spanning data engineering, cloud infrastructure, systems engineering, and backend development.</p>
-        <p>I specialize in designing end-to-end data pipelines, optimizing SQL databases, and building scalable cloud architectures across <strong style="color:#fff">AWS and GCP</strong>. I've reduced query response times by 30% and cut peak server load by 50% through targeted optimization.</p>
+        <p>Results-driven technology professional with <strong>4+ years of experience</strong> spanning data engineering, cloud infrastructure, systems engineering, and backend development.</p>
+        <p>I specialize in designing end-to-end data pipelines, optimizing SQL databases, and building scalable cloud architectures across <strong>AWS and GCP</strong>. I've reduced query response times by 30% and cut peak server load by 50% through targeted optimization.</p>
         <p>Equally comfortable in data-focused, cloud, infrastructure, or software engineering roles — I bridge the gap between raw data and actionable business insights while ensuring reliability, compliance, and performance at scale.</p>
       </div>
       <div class="about-stats fade-up">
-        <div class="stat-card">
-          <div class="stat-number">4+</div>
-          <div class="stat-label">Years Experience</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">30%</div>
-          <div class="stat-label">Query Speed Gain</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">50%</div>
-          <div class="stat-label">Server Load Reduction</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">7</div>
-          <div class="stat-label">Certifications</div>
-        </div>
+        <div class="stat-card"><div class="stat-number">4+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat-card"><div class="stat-number">30%</div><div class="stat-label">Query Speed Gain</div></div>
+        <div class="stat-card"><div class="stat-number">50%</div><div class="stat-label">Server Load Reduced</div></div>
+        <div class="stat-card"><div class="stat-number">7</div><div class="stat-label">Certifications</div></div>
       </div>
     </div>
   </div>
@@ -317,57 +252,18 @@
 <!-- SKILLS -->
 <section id="skills">
   <div class="container">
+    <div class="section-label fade-up">What I Work With</div>
     <h2 class="section-title fade-up">Technical Skills</h2>
     <div class="section-line"></div>
     <div class="skills-grid">
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">Programming</div>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">Bash / Shell</span>
-        </div>
-      </div>
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">Databases</div>
-        <div class="tags">
-          <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">Snowflake</span><span class="tag">BigQuery</span><span class="tag">DynamoDB</span>
-        </div>
-      </div>
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">Cloud Platforms</div>
-        <div class="tags">
-          <span class="tag">AWS (EC2, S3, RDS, Lambda)</span><span class="tag">CloudWatch</span><span class="tag">GCP</span><span class="tag">Dataflow</span><span class="tag">Cloud Storage</span>
-        </div>
-      </div>
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">Data & ETL Tools</div>
-        <div class="tags">
-          <span class="tag">Apache Airflow</span><span class="tag">Apache Kafka</span><span class="tag">Hazelcast</span><span class="tag">DAP</span><span class="tag">DBrun</span>
-        </div>
-      </div>
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">Data Visualization</div>
-        <div class="tags">
-          <span class="tag">Tableau</span><span class="tag">Grafana</span><span class="tag">Looker</span><span class="tag">Looker Studio</span>
-        </div>
-      </div>
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">DevOps & CI/CD</div>
-        <div class="tags">
-          <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jenkins</span><span class="tag">Ansible</span><span class="tag">UDeploy</span>
-        </div>
-      </div>
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">Monitoring & Support</div>
-        <div class="tags">
-          <span class="tag">Geneos</span><span class="tag">Splunk</span><span class="tag">ServiceNow</span><span class="tag">Jira</span><span class="tag">Confluence</span>
-        </div>
-      </div>
-      <div class="skill-card fade-up">
-        <div class="skill-card-title">API & Testing</div>
-        <div class="tags">
-          <span class="tag">Postman</span><span class="tag">SoapUI</span><span class="tag">Swagger</span><span class="tag">REST APIs</span>
-        </div>
-      </div>
+      <div class="skill-card fade-up"><div class="skill-card-title">Programming</div><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">Bash / Shell</span></div></div>
+      <div class="skill-card fade-up"><div class="skill-card-title">Databases</div><div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">Snowflake</span><span class="tag">BigQuery</span><span class="tag">DynamoDB</span></div></div>
+      <div class="skill-card fade-up"><div class="skill-card-title">Cloud Platforms</div><div class="tags"><span class="tag">AWS (EC2, S3, RDS, Lambda)</span><span class="tag">CloudWatch</span><span class="tag">GCP</span><span class="tag">Dataflow</span><span class="tag">Cloud Storage</span></div></div>
+      <div class="skill-card fade-up"><div class="skill-card-title">Data & ETL Tools</div><div class="tags"><span class="tag">Apache Airflow</span><span class="tag">Apache Kafka</span><span class="tag">Hazelcast</span><span class="tag">DAP</span><span class="tag">DBrun</span></div></div>
+      <div class="skill-card fade-up"><div class="skill-card-title">Data Visualization</div><div class="tags"><span class="tag">Tableau</span><span class="tag">Grafana</span><span class="tag">Looker</span><span class="tag">Looker Studio</span></div></div>
+      <div class="skill-card fade-up"><div class="skill-card-title">DevOps & CI/CD</div><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jenkins</span><span class="tag">Ansible</span><span class="tag">UDeploy</span></div></div>
+      <div class="skill-card fade-up"><div class="skill-card-title">Monitoring & Support</div><div class="tags"><span class="tag">Geneos</span><span class="tag">Splunk</span><span class="tag">ServiceNow</span><span class="tag">Jira</span><span class="tag">Confluence</span></div></div>
+      <div class="skill-card fade-up"><div class="skill-card-title">API & Testing</div><div class="tags"><span class="tag">Postman</span><span class="tag">SoapUI</span><span class="tag">Swagger</span><span class="tag">REST APIs</span></div></div>
     </div>
   </div>
 </section>
@@ -375,28 +271,18 @@
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="container">
+    <div class="section-label fade-up">Where I've Worked</div>
     <h2 class="section-title fade-up">Professional Experience</h2>
     <div class="section-line"></div>
     <div class="timeline">
-
       <div class="job fade-up">
-        <div class="job-header">
-          <div class="job-title">Data Engineer</div>
-          <div class="job-company">GlobeX IT Solutions</div>
-          <div class="job-meta">South Plainfield, NJ &nbsp;·&nbsp; Aug 2024 – Oct 2025</div>
-          <div style="margin-top:8px">
-            <span class="job-highlight">AWS</span>
-            <span class="job-highlight">GCP</span>
-            <span class="job-highlight">Apache Airflow</span>
-            <span class="job-highlight">Kafka</span>
-            <span class="job-highlight">Snowflake</span>
-            <span class="job-highlight">BigQuery</span>
-            <span class="job-highlight">Tableau</span>
-          </div>
-        </div>
+        <div class="job-title">Data Engineer</div>
+        <div class="job-company">GlobeX IT Solutions</div>
+        <div class="job-meta">South Plainfield, NJ &nbsp;·&nbsp; Aug 2024 – Oct 2025</div>
+        <div class="job-highlights"><span class="job-highlight">AWS</span><span class="job-highlight">GCP</span><span class="job-highlight">Apache Airflow</span><span class="job-highlight">Kafka</span><span class="job-highlight">Snowflake</span><span class="job-highlight">BigQuery</span><span class="job-highlight">Tableau</span></div>
         <ul class="job-bullets">
           <li>Designed and optimized scalable ETL pipelines automating data transfer across disparate systems with error-free, high-throughput processing.</li>
-          <li>Improved SQL query performance by <strong style="color:#fff">30%</strong> and reduced peak server load by <strong style="color:#fff">50%</strong> through indexing, query rewrites, and schema optimization.</li>
+          <li>Improved SQL query performance by <strong>30%</strong> and reduced peak server load by <strong>50%</strong> through indexing, query rewrites, and schema optimization.</li>
           <li>Deployed and managed cloud data warehouses (Google BigQuery, Snowflake) for large-scale analytics and real-time reporting.</li>
           <li>Led real-time data streaming using Apache Kafka for near-real-time ingestion and delivery of high-volume data streams.</li>
           <li>Automated recurring data workflows using Apache Airflow and Python, reducing manual intervention across pipeline runs.</li>
@@ -404,24 +290,13 @@
           <li>Managed scalable cloud storage on AWS (S3, RDS, Lambda) and Google Cloud Storage, improving scalability and cost efficiency.</li>
           <li>Established CI/CD pipelines using Jenkins and Git for automated testing and deployment of pipeline code.</li>
           <li>Monitored system health using Geneos, Grafana, and Splunk; proactively resolved anomalies to maintain uptime SLAs.</li>
-          <li>Enforced data governance best practices ensuring regulatory compliance and data quality across all pipeline stages.</li>
         </ul>
       </div>
-
       <div class="job fade-up">
-        <div class="job-header">
-          <div class="job-title">Systems Engineer</div>
-          <div class="job-company">Tata Consultancy Services (TCS)</div>
-          <div class="job-meta">Bangalore, India &nbsp;·&nbsp; Jul 2019 – Dec 2021</div>
-          <div style="margin-top:8px">
-            <span class="job-highlight">Linux</span>
-            <span class="job-highlight">Python</span>
-            <span class="job-highlight">SQL</span>
-            <span class="job-highlight">Ansible</span>
-            <span class="job-highlight">Grafana</span>
-            <span class="job-highlight">REST APIs</span>
-          </div>
-        </div>
+        <div class="job-title">Systems Engineer</div>
+        <div class="job-company">Tata Consultancy Services (TCS)</div>
+        <div class="job-meta">Bangalore, India &nbsp;·&nbsp; Jul 2019 – Dec 2021</div>
+        <div class="job-highlights"><span class="job-highlight">Linux</span><span class="job-highlight">Python</span><span class="job-highlight">SQL</span><span class="job-highlight">Ansible</span><span class="job-highlight">Grafana</span><span class="job-highlight">REST APIs</span></div>
         <ul class="job-bullets">
           <li>Administered and optimized Linux/Unix servers ensuring 24×7 infrastructure stability and high availability for enterprise applications.</li>
           <li>Automated database operations using SQL stored procedures, triggers, and Python scripts, reducing manual workload significantly.</li>
@@ -429,11 +304,9 @@
           <li>Designed and consumed RESTful APIs to enable seamless data exchange between microservices.</li>
           <li>Automated deployment pipelines using Ansible, enabling faster and more reliable application releases.</li>
           <li>Deployed monitoring solutions (Grafana, Geneos) to detect and resolve system anomalies proactively.</li>
-          <li>Implemented database backup, recovery, and disaster recovery strategies to ensure business continuity.</li>
           <li>Recognized with an award for exceptional contributions to key projects improving customer satisfaction.</li>
         </ul>
       </div>
-
     </div>
   </div>
 </section>
@@ -441,82 +314,58 @@
 <!-- PROJECTS -->
 <section id="projects">
   <div class="container">
+    <div class="section-label fade-up">What I've Built</div>
     <h2 class="section-title fade-up">Projects</h2>
     <div class="section-line"></div>
     <div class="projects-grid">
-
       <div class="project-card fade-up">
         <div class="project-icon">🔄</div>
         <div class="project-name">Automated ETL Pipeline with Apache Airflow</div>
-        <div class="project-desc">Built end-to-end ETL workflows using Apache Airflow with Bash and Python operators. Designed and monitored Directed Acyclic Graphs (DAGs) for scheduled data ingestion, transformation, and loading — reducing manual processing time significantly.</div>
-        <div class="project-tags">
-          <span class="tag">Apache Airflow</span><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">DAGs</span><span class="tag">ETL</span>
-        </div>
+        <div class="project-desc">Built end-to-end ETL workflows using Apache Airflow with Bash and Python operators. Designed and monitored DAGs for scheduled data ingestion, transformation, and loading — reducing manual processing time significantly.</div>
+        <div class="project-tags"><span class="tag">Apache Airflow</span><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">DAGs</span><span class="tag">ETL</span></div>
       </div>
-
       <div class="project-card fade-up">
         <div class="project-icon">⚡</div>
         <div class="project-name">Real-Time Streaming Pipeline with Kafka</div>
-        <div class="project-desc">Designed and deployed real-time data streaming pipelines using Apache Kafka. Gained hands-on experience with large-scale data stream management, consumer/producer architecture, and real-time processing at high throughput.</div>
-        <div class="project-tags">
-          <span class="tag">Apache Kafka</span><span class="tag">Streaming</span><span class="tag">Real-Time</span><span class="tag">Python</span>
-        </div>
+        <div class="project-desc">Designed and deployed real-time data streaming pipelines using Apache Kafka. Hands-on experience with large-scale data stream management, consumer/producer architecture, and real-time processing at high throughput.</div>
+        <div class="project-tags"><span class="tag">Apache Kafka</span><span class="tag">Streaming</span><span class="tag">Real-Time</span><span class="tag">Python</span></div>
       </div>
-
       <div class="project-card fade-up">
         <div class="project-icon">☁️</div>
         <div class="project-name">GCP Data Pipeline & Analytics Platform</div>
-        <div class="project-desc">Built ETL pipelines on Google Cloud Platform using Dataflow, queried massive datasets with BigQuery, and created interactive dashboards with Looker and Looker Studio for business analytics and KPI tracking.</div>
-        <div class="project-tags">
-          <span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">Dataflow</span><span class="tag">Looker</span><span class="tag">ETL</span>
-        </div>
+        <div class="project-desc">Built ETL pipelines on Google Cloud Platform using Dataflow, queried massive datasets with BigQuery, and created interactive dashboards with Looker and Looker Studio for business analytics.</div>
+        <div class="project-tags"><span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">Dataflow</span><span class="tag">Looker</span><span class="tag">ETL</span></div>
       </div>
-
       <div class="project-card fade-up">
         <div class="project-icon">🗄️</div>
-        <div class="project-name">SQL Performance Optimization & Database Design</div>
-        <div class="project-desc">Redesigned database schemas and optimized SQL queries across MySQL, PostgreSQL, and SQL Server — achieving a 30% improvement in query speed and a 50% reduction in peak server load through indexing strategies and stored procedures.</div>
-        <div class="project-tags">
-          <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">Stored Procedures</span><span class="tag">Indexing</span>
-        </div>
+        <div class="project-name">SQL Performance Optimization</div>
+        <div class="project-desc">Redesigned database schemas and optimized SQL queries across MySQL, PostgreSQL, and SQL Server — achieving a 30% improvement in query speed and 50% reduction in peak server load through indexing and stored procedures.</div>
+        <div class="project-tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">Indexing</span></div>
       </div>
-
       <div class="project-card fade-up">
         <div class="project-icon">📊</div>
         <div class="project-name">Business Intelligence Tableau Dashboards</div>
-        <div class="project-desc">Developed interactive Tableau dashboards connected to live databases, surfacing KPIs and operational metrics for business stakeholders. Enabled self-serve analytics and reduced time-to-insight for non-technical teams.</div>
-        <div class="project-tags">
-          <span class="tag">Tableau</span><span class="tag">Data Visualization</span><span class="tag">SQL</span><span class="tag">BI</span>
-        </div>
+        <div class="project-desc">Developed interactive Tableau dashboards connected to live databases, surfacing KPIs and operational metrics. Enabled self-serve analytics and reduced time-to-insight for non-technical stakeholders.</div>
+        <div class="project-tags"><span class="tag">Tableau</span><span class="tag">Data Viz</span><span class="tag">SQL</span><span class="tag">BI</span></div>
       </div>
-
       <div class="project-card fade-up">
         <div class="project-icon">🚀</div>
-        <div class="project-name">AWS Cloud Infrastructure & Serverless Setup</div>
-        <div class="project-desc">Provisioned and managed AWS infrastructure including EC2 instances, S3 buckets, Lambda functions, and DynamoDB tables. Deployed CloudWatch monitoring for real-time system health and applied AWS Migration Services for zero-downtime workload transitions.</div>
-        <div class="project-tags">
-          <span class="tag">AWS</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">Lambda</span><span class="tag">CloudWatch</span><span class="tag">DynamoDB</span>
-        </div>
+        <div class="project-name">AWS Cloud Infrastructure Setup</div>
+        <div class="project-desc">Provisioned and managed AWS infrastructure including EC2, S3, Lambda, and DynamoDB. Deployed CloudWatch monitoring and applied AWS Migration Services for zero-downtime workload transitions.</div>
+        <div class="project-tags"><span class="tag">AWS</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">Lambda</span><span class="tag">CloudWatch</span></div>
       </div>
-
       <div class="project-card fade-up">
         <div class="project-icon">🐍</div>
         <div class="project-name">Python-SQL Database Automation</div>
-        <div class="project-desc">Integrated Python with SQL databases via Jupyter Notebook to automate data retrieval, manipulation, and updates. Used pandas and SQLAlchemy-style connectors for efficient backend data management and reporting pipelines.</div>
-        <div class="project-tags">
-          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Jupyter</span><span class="tag">Automation</span><span class="tag">pandas</span>
-        </div>
+        <div class="project-desc">Integrated Python with SQL databases via Jupyter Notebook to automate data retrieval, manipulation, and updates — building efficient backend data management and reporting pipelines.</div>
+        <div class="project-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Jupyter</span><span class="tag">Automation</span></div>
       </div>
-
       <div class="project-card fade-up">
         <div class="project-icon">🔁</div>
-        <div class="project-name">CI/CD Pipeline Automation with Jenkins & Git</div>
-        <div class="project-desc">Established CI/CD pipelines using Jenkins and Git for automated testing, versioning, and deployment of data pipeline code. Integrated Ansible for infrastructure automation, reducing deployment friction across environments.</div>
-        <div class="project-tags">
-          <span class="tag">Jenkins</span><span class="tag">Git</span><span class="tag">Ansible</span><span class="tag">CI/CD</span><span class="tag">DevOps</span>
-        </div>
+        <div class="project-name">CI/CD Pipeline Automation</div>
+        <div class="project-desc">Established CI/CD pipelines using Jenkins and Git for automated testing, versioning, and deployment of data pipeline code. Integrated Ansible for infrastructure automation across environments.</div>
+        <div class="project-tags"><span class="tag">Jenkins</span><span class="tag">Git</span><span class="tag">Ansible</span><span class="tag">CI/CD</span><span class="tag">DevOps</span></div>
       </div>
-
     </div>
   </div>
 </section>
@@ -524,58 +373,17 @@
 <!-- CERTIFICATIONS -->
 <section id="certifications">
   <div class="container">
+    <div class="section-label fade-up">Credentials</div>
     <h2 class="section-title fade-up">Certifications</h2>
     <div class="section-line"></div>
     <div class="cert-grid">
-      <div class="cert-card fade-up">
-        <div class="cert-icon" style="background:rgba(255,153,0,0.15)">🟠</div>
-        <div>
-          <div class="cert-name">AWS Cloud Technical Essentials</div>
-          <div class="cert-issuer">Amazon Web Services</div>
-        </div>
-      </div>
-      <div class="cert-card fade-up">
-        <div class="cert-icon" style="background:rgba(255,153,0,0.15)">🟠</div>
-        <div>
-          <div class="cert-name">Migrating to AWS Cloud</div>
-          <div class="cert-issuer">Amazon Web Services</div>
-        </div>
-      </div>
-      <div class="cert-card fade-up">
-        <div class="cert-icon" style="background:rgba(66,133,244,0.15)">🔵</div>
-        <div>
-          <div class="cert-name">Google Cloud Big Data & ML Fundamentals</div>
-          <div class="cert-issuer">Google Cloud</div>
-        </div>
-      </div>
-      <div class="cert-card fade-up">
-        <div class="cert-icon" style="background:rgba(0,102,204,0.15)">🔷</div>
-        <div>
-          <div class="cert-name">ETL & Data Pipelines with Shell, Airflow & Kafka</div>
-          <div class="cert-issuer">IBM</div>
-        </div>
-      </div>
-      <div class="cert-card fade-up">
-        <div class="cert-icon" style="background:rgba(25,118,210,0.15)">🔹</div>
-        <div>
-          <div class="cert-name">Advanced Data Modeling</div>
-          <div class="cert-issuer">Meta · Coursera</div>
-        </div>
-      </div>
-      <div class="cert-card fade-up">
-        <div class="cert-icon" style="background:rgba(25,118,210,0.15)">🔹</div>
-        <div>
-          <div class="cert-name">Database Clients</div>
-          <div class="cert-issuer">Meta · Coursera</div>
-        </div>
-      </div>
-      <div class="cert-card fade-up">
-        <div class="cert-icon" style="background:rgba(25,118,210,0.15)">🔹</div>
-        <div>
-          <div class="cert-name">Version Control</div>
-          <div class="cert-issuer">Meta · Coursera</div>
-        </div>
-      </div>
+      <div class="cert-card fade-up"><div class="cert-icon" style="background:#fff3e0">🟠</div><div><div class="cert-name">AWS Cloud Technical Essentials</div><div class="cert-issuer">Amazon Web Services</div></div></div>
+      <div class="cert-card fade-up"><div class="cert-icon" style="background:#fff3e0">🟠</div><div><div class="cert-name">Migrating to AWS Cloud</div><div class="cert-issuer">Amazon Web Services</div></div></div>
+      <div class="cert-card fade-up"><div class="cert-icon" style="background:#e8f5e9">🔵</div><div><div class="cert-name">Google Cloud Big Data & ML Fundamentals</div><div class="cert-issuer">Google Cloud</div></div></div>
+      <div class="cert-card fade-up"><div class="cert-icon" style="background:#e3f2fd">🔷</div><div><div class="cert-name">ETL & Data Pipelines with Shell, Airflow & Kafka</div><div class="cert-issuer">IBM</div></div></div>
+      <div class="cert-card fade-up"><div class="cert-icon" style="background:#ede7f6">🔹</div><div><div class="cert-name">Advanced Data Modeling</div><div class="cert-issuer">Meta · Coursera</div></div></div>
+      <div class="cert-card fade-up"><div class="cert-icon" style="background:#ede7f6">🔹</div><div><div class="cert-name">Database Clients</div><div class="cert-issuer">Meta · Coursera</div></div></div>
+      <div class="cert-card fade-up"><div class="cert-icon" style="background:#ede7f6">🔹</div><div><div class="cert-name">Version Control</div><div class="cert-issuer">Meta · Coursera</div></div></div>
     </div>
   </div>
 </section>
@@ -583,6 +391,7 @@
 <!-- EDUCATION -->
 <section id="education">
   <div class="container">
+    <div class="section-label fade-up">Academic Background</div>
     <h2 class="section-title fade-up">Education</h2>
     <div class="section-line"></div>
     <div class="edu-grid">
@@ -602,14 +411,15 @@
 
 <!-- FOOTER -->
 <footer>
-  <p>Built with ❤️ &nbsp;·&nbsp; <a href="mailto:shreyarm97@gmail.com">shreyarm97@gmail.com</a> &nbsp;·&nbsp; <a href="tel:5715308093">571-530-8093</a></p>
+  <p style="margin-bottom:0.5rem;font-size:1rem;font-weight:600;color:#fff">Shreya</p>
+  <p><a href="mailto:shreyarm97@gmail.com">shreyarm97@gmail.com</a> &nbsp;·&nbsp; <a href="tel:5715308093">571-530-8093</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/shreya-7447b4150" target="_blank">LinkedIn</a></p>
+  <p style="margin-top:1rem">© 2025 Shreya. All rights reserved.</p>
 </footer>
 
 <script>
-  // Scroll reveal
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-  }, { threshold: 0.12 });
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 </script>
 </body>
